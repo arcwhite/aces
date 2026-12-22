@@ -6,8 +6,8 @@ import Config
 # vars so a single dev install can target an isolated database (e.g. the
 # `aces_smoke` DB used by bin/local-smoke).
 config :aces, Aces.Repo,
-  username: System.get_env("DB_USERNAME", "postgres"),
-  password: System.get_env("DB_PASSWORD", "postgres"),
+  username: System.get_env("DB_USERNAME", System.get_env("PGUSER", "postgres")),
+  password: System.get_env("DB_PASSWORD", System.get_env("PGPASSWORD", "postgres")),
   hostname: System.get_env("DB_HOSTNAME", "localhost"),
   database: System.get_env("DB_NAME", "aces_dev"),
   stacktrace: true,
